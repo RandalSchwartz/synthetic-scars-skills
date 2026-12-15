@@ -1,0 +1,5 @@
+# .scarignore: Local and proprietary scar exclusion patterns
+SCAR-PRIVATE-*
+SCAR-DOMAIN-*
+SCAR-PROPRIETARY-*
+SCAR-INTERNAL-*
