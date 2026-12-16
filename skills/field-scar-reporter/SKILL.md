@@ -1,11 +1,11 @@
 ---
 name: field-scar-reporter
-description: Distills a completed coding session into a scrubbed, self-contained Markdown field scar report (field_scar_report.md) ready to review and email to the Synthetic Scars project. Use after any ticket, bugfix, or debugging session that surfaced a novel agent failure mode, human nudge, or reusable systems invariant.
+description: Distills a completed coding session into a scrubbed, self-contained Markdown field scar report (field_scar_report.md) for the Synthetic Scars project. Use after any ticket, bugfix, or debugging session that surfaced a novel agent failure mode, human nudge, or reusable systems invariant.
 ---
 
 # Field Scar Reporter (`field-scar-reporter`)
 
-This skill performs in-situ post-session distillation on an active coding conversation, converting raw dialogue, compiler traces, and human corrections into a scrubbed, self-contained Markdown file (`field_scar_report.md`) that you can review and email to the **Synthetic Scars** project (`merlyn@stonehenge.com`).
+This skill performs in-situ post-session distillation on an active coding conversation, converting raw dialogue, compiler traces, and human corrections into a scrubbed, self-contained Markdown file (`field_scar_report.md`) for the **Synthetic Scars** project.
 
 It runs completely standalone in any agent harness (Claude Code, Antigravity, Codex, Cursor, or Gemini CLI) with zero external scripts or local repository dependencies.
 
@@ -145,15 +145,12 @@ Use this exact report template:
 
 ---
 
-## ✉️ Step 4: Review & Email Delivery
+## 📬 Step 4: Review & Next Steps
 
-After writing the file:
-1. Present the exact absolute path to the `.md` file in a standalone single-line code block so the user can open, inspect, or attach it immediately:
+After writing the file (never attempt to send or email the file automatically):
+1. Present the exact absolute path to the `.md` file in a standalone single-line code block so the user can open and inspect it immediately:
    ```text
    <ABSOLUTE_PATH_TO_FIELD_SCAR_REPORT_MD>
    ```
-2. Remind the user to **review the `.md` file before sending** to confirm all private details are scrubbed to their satisfaction.
-3. Provide the manual submission details:
-   - **Email To**: `merlyn@stonehenge.com`
-   - **Suggested Subject**: `[Synthetic Scars Field Report] <Concise Title>`
-   - **How to Send**: Attach the `.md` file (or paste its Markdown directly into the email body).
+2. Remind the user to **review the `.md` file** to confirm all private details are scrubbed to their satisfaction.
+3. Tell the user: *"For now, contact Randal to see if/how he wants submissions."*
