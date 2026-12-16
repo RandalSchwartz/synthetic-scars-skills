@@ -1,0 +1,22 @@
+{
+  "name": "synthetic-scars-skills",
+  "version": "1.0.0",
+  "description": "Declarative Makefile-DAG engineering workflows, Socratic onboarding interview, senior architectural planning, and Synthetic Scars invariants for autonomous coding agents.",
+  "author": {
+    "name": "Randal L. Schwartz",
+    "url": "https://syntheticscars.org"
+  },
+  "homepage": "https://syntheticscars.org",
+  "repository": "https://github.com/RandalSchwartz/synthetic-scars-skills",
+  "license": "MIT",
+  "keywords": [
+    "synthetic-scars",
+    "agent-workflows",
+    "makefile-dag",
+    "tdd",
+    "code-review",
+    "antigravity",
+    "claude-code",
+    "codex"
+  ]
+}
