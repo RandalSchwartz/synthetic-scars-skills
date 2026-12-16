@@ -14,7 +14,7 @@ Install directly in Antigravity from the Plugins Manager or CLI using this repos
 agy plugin install https://github.com/RandalSchwartz/synthetic-scars-skills
 ```
 
-Installing as an Antigravity plugin automatically enables both the four skills below and the universal `rules/AGENTS.md` supervisory invariants.
+Installing as an Antigravity plugin automatically enables both the five skills below and the universal `rules/AGENTS.md` supervisory invariants.
 
 ### Cross-Agent Skills CLI (`skills.sh`)
 
@@ -32,6 +32,7 @@ Because `skills.sh` installs skills without Antigravity's automatic `rules/AGENT
 - **`ticket-resolution-workflow`**: Baseline declarative Makefile-DAG workflow for disciplined ticket execution, TDD verification, adversarial code review, bot triage, and clean commit boundaries.
 - **`senior-planner-mode`**: Pre-ticket architectural interrogation and backlog planning workflow that stress-tests proposals against invariants before writing code.
 - **`create-a-make-directed-skill`**: Meta-skill for converting fragile imperative checklists into declarative dependency DAGs.
+- **`field-scar-reporter`**: Distills a completed coding session into a scrubbed, self-contained Markdown field scar report (`field_scar_report.md`) ready to review and email to the Synthetic Scars project.
 
 ## License
 
