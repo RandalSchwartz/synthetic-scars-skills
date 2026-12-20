@@ -13,9 +13,9 @@ This reference manual contains the complete set of phase-bound Synthetic Scars f
      - *Local Commit History*: Run `git log -n 10 --oneline -- <target_files>`, `git log -n 3 -p -- <target_files>` on defensive blocks, and `git log --grep="<subsystem/feature>" -n 5`.
      - *Intra-Review Code & Critique Archaeology (The Forge Flight Recorder)*: Query recent PRs/MRs (`gh pr view <pr> --json body,commits,comments,reviews`) touching target files to recover (1) Six Pillars architectural rationale, (2) discarded pre-squash commit trajectories, and (3) rejected review patterns (`"memory leak"`, `"unmounted crash"`, `"deadlock"`).
      - Record in plan: *"Historical Precedents Consulted: Review/PR #XXX, Commit YYY — preserving invariant Z, avoiding rejected approach W."*
-   * **Physical Entrypoint Verification & Phantom Call-Site Invariant (`SCAR-ARCH-16`)**:
+   * **Physical Entrypoint & Host-App Route Verification (`SCAR-ARCH-16`, `SCAR-VERIF-08`)**:
      $$\operatorname{HookTarget}(H) \land \neg \operatorname{ExistsInTargetApp}(H) \implies \operatorname{Halt}(\text{Implementation}) \land \operatorname{AuditArchitecturalGap} \land \operatorname{PostClarification}(\text{Tracker}) \land \operatorname{Park}(\text{Workbench})$$
-     Verify via `grep -rn` that any referenced lifecycle entrypoint physically exists in the target package/app before planning or coding; if absent, halt, post clarification on the tracker, and park the workbench per `SCAR-PROC-52`.
+     Verify via `grep -rn` that referenced lifecycle entrypoints exist in the target app before coding (if absent, halt, post on tracker, and park per `SCAR-PROC-52`), and witness mounting `apps/<app>` routes for shared `packages/` screens via `rg -n "<Screen>" apps/` before naming a host app in Target 20 (`SCAR-VERIF-08`).
    * **Mandatory Asynchronous Invariant 4-Tuple Contract (`SCAR-INV-01`, `SCAR-INV-02`)**:
      Whenever touching async pipelines, futures, streams, or optimistic state mutations, define $\langle P, \mathcal{I}_{\text{susp}}, \mathcal{R}, \mathcal{C} \rangle$:
      - *Precondition ($P$)*: Valid initial state and mutual exclusion flags before yielding.
