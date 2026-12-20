@@ -180,7 +180,7 @@ When executing this workflow in multi-agent mode, assign specialized roles to ke
 
 ## 🎛️ One-Click Supervisory Cockpit & Interactive Pause Gate Ergonomics (`SCAR-HCI-03`..`09`)
 
-* **N-ary Choice (`SCAR-HCI-08`) & Two-Phase Intake (`SCAR-HCI-09`)**: Invoke `ask_question` only when $N \ge 2$ options are shown in chat (never emit candidate table + `ask_question` in the same turn at Target 10). For unary gates ($N=1$: T20 Plan, T45 Review, T50 Commit, T60 Push, T72 Proof, single-branch T75 Landing), **DO NOT call `ask_question`**—render full proposal + `👉 [Inspect ...](file:///...)` in chat and pause (`tool_calls: []`).
+* **Symmetric N-ary Choice (`SCAR-HCI-08`) & Two-Phase Intake (`SCAR-HCI-09`)**: When $N \ge 2$ options are shown in chat, you **MUST** invoke `ask_question` alongside non-empty sovereign chat `content` (never `content: null` / `""`; never emit candidate table + `ask_question` in the same turn at Target 10). For unary gates ($N=1$: T20 Plan, T45 Review, T50 Commit, T60 Push, T72 Proof, single-branch T75 Landing), **DO NOT call `ask_question`**—render full proposal + `👉 [Inspect ...](file:///...)` in chat and pause (`tool_calls: []`).
 * **Zero Blind Gates & Unilingual Execution (`SCAR-HCI-05`..`07`)**: Never call `ask_question` with `content: null` or stale yield text; embed clickable `[filename](file:///...)` links in `question`, keep chat unilingual, and pin `APPROVED_TREE=$(git write-tree)` (`SCAR-DIFF-05`, `SCAR-GIT-23`). Lead option is `(Recommended) <action>`:
   - `T10` ($N \ge 2$): `ask_question(question: "Select ticket: [Candidates]", options: ["(Recommended) Proceed with <ID>", "..."])`
   - `T20` ($N = 1$): Chat renders Executive Summary + `👉 [Inspect Full Plan: plan.md](file:///...)`; halts (`tool_calls: []`).
