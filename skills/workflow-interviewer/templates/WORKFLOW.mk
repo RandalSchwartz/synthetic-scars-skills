@@ -134,4 +134,4 @@ format-clean:
 	@dart format --output=none --set-exit-if-changed .
 
 git-clean:
-	@(git diff --exit-code && git diff --cached --exit-code) || (echo "Working tree is dirty!" && exit 1)
+	@git_status=$$(git status --porcelain --untracked-files=normal) || { echo "git status failed!"; exit 1; }; test -z "$$git_status" || { echo "Working tree is dirty!"; exit 1; }
