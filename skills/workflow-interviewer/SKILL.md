@@ -228,7 +228,7 @@ When invoking this skill, proceed through the following phases:
 ## 📦 Bundled Starter Templates & `skills.sh` Day-1 Bootstrap
 
 This skill ships with starter templates under [`templates/`](./templates/):
-- [`templates/WORKFLOW.mk`](./templates/WORKFLOW.mk) — Baseline Declarative Makefile DAG with bounded fan-in and physical human-gate tokens.
+- [`templates/WORKFLOW.mk`](./templates/WORKFLOW.mk) — Baseline Declarative Makefile DAG with bounded fan-in, hash-bound one-time approval tokens (`git rev-parse HEAD` for pre-edit and post-commit gates; `git write-tree` for pre-commit gates), automatic stale-token invalidation, and explicit cooperative-guardrail trust-boundary notes. (Token files are cooperative guardrails, not security boundaries against an adversarial agent with shell access; real enforcement requires protected branches, required human reviewers, separate credentials, or harness-level approval prompts.)
 - [`templates/.scarignore`](./templates/.scarignore) — Default exclusion patterns for local and proprietary scars.
 - [`templates/scar_packs/`](./templates/scar_packs/) — Seed scar packs (`core_systems_physics.md`, `git_workflow.md`, and `perl_polyglot.md`) ready to tailor during Probe 3.
 

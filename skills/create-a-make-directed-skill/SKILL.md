@@ -245,15 +245,27 @@ triaged-blockers: audit-report.md
 		exit 1; \
 	fi
 
+# Trust boundary: .human-approved.token is a cooperative guardrail, NOT a security
+# boundary against an adversarial agent with shell access. Use protected branches,
+# required human reviewers, separate credentials, or harness prompts for enforcement.
 human-approval:
-	@test -f .human-approved.token
+	@test -f .human-approved.token || (echo "BLOCKED: Missing .human-approved.token" && exit 1)
+	@expected=$$(git write-tree) && \
+	actual=$$(tr -d '[:space:]' < .human-approved.token) && \
+	if [ "$$actual" != "$$expected" ]; then \
+		echo "BLOCKED: Stale .human-approved.token -- expected $$expected, got $$actual. Invalidating."; \
+		rm -f .human-approved.token; \
+		exit 1; \
+	fi
 
 # 🎯 3. TARGET SPECIALIZATION (Velocity Calibration)
 commit-fast: kernel-verified human-approval
 	git commit -F "$${SCRATCH_DIR:?}/commit_msg.txt"
+	@rm -f .human-approved.token
 
 commit-full: kernel-verified doc-audit-clean human-approval
 	git commit -F "$${SCRATCH_DIR:?}/commit_msg.txt"
+	@rm -f .human-approved.token
 
 finish-fast: commit-fast push-clean
 finish-full: commit-full push-clean post-mortem-consolidated
