@@ -60,7 +60,7 @@ triaged-blockers: adversarial-review human-blocker-triage-approval
 adversarial-review: implementation-diff
 	@echo "[Target 40] Invoke adversarial_critic -> 40_critic_review.md"
 implementation-diff: approved-plan
-	@echo "[Target 30] Red-Green TDD implementation (references/03 & 04)"
+	@echo "[Target 30] Red-Green-Red TDD + lock (references/03 & 04)"
 approved-plan: archaeology-verified human-plan-approval
 	@echo "[Target 20] Offer Promise <brain>/plan.md -> human-plan-approval"
 archaeology-verified: ticket-assigned

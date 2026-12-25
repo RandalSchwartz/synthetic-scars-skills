@@ -4,7 +4,7 @@ To satisfy the **Single-Page `SKILL.md` Hardware Ceiling (`SCAR-PROC-99`)**, the
 
 1. [`01_intake_and_mode_b_quiescence.md`](./01_intake_and_mode_b_quiescence.md) — Target 00 (`read-init-d`) & Target 10 (`ticket-assigned`) Mode A/B Intake, Dual-Context Blocker Query, and Workspace Initiation Scars.
 2. [`02_archaeology_and_planning_scars.md`](./02_archaeology_and_planning_scars.md) — Target 15/20 (`approved-plan`) Archaeology, API Symmetry, Reactive Lifecycle, and Planning Scars.
-3. [`03_tdd_protocol.md`](./03_tdd_protocol.md) — Target 30 (`implementation-diff`) Red-Green-Refactor TDD Protocol, Concentric Ring Documentation (`SCAR-DOC-16`), and `SCAR-TEST-23`.
+3. [`03_tdd_protocol.md`](./03_tdd_protocol.md) — Target 30 (`implementation-diff`) Red-Green-Red TDD Protocol & Test Checksum Lock, Concentric Ring Documentation (`SCAR-DOC-16`), and `SCAR-TEST-23`.
 4. [`04_testing_isolation.md`](./04_testing_isolation.md) — Hermetic Test Isolation, FakeAsync, and Resource Teardown Scars.
 5. [`04_six_pillars_adversarial_review.md`](./04_six_pillars_adversarial_review.md) — Target 40/42/45 (`adversarial-review`) Six Pillars Checklist, Three-Tier Critic Hierarchy, and Airlock Verification Scars.
 6. [`05_local_git_hook_hygiene.md`](./05_local_git_hook_hygiene.md) — Target 50 (`commit`) Pre-Commit Formatting, Static Analysis, and Git Hook Hygiene Scars.
